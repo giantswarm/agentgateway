@@ -112,7 +112,7 @@
                 "podDisruptionBudget": {
                     "type": "object",
                     "description": "Set pod disruption budget for the controller. Note that this does not affect the data plane. E.g.:  podDisruptionBudget: minAvailable: 100%",
-                    "additionalProperties": false
+                    "additionalProperties": true
                 },
                 "priorityClassName": {
                     "type": "string",
@@ -243,7 +243,7 @@
                 "strategy": {
                     "type": "object",
                     "description": "Change the rollout strategy from the Kubernetes default of a RollingUpdate with 25% maxUnavailable, 25% maxSurge. E.g., to recreate pods, minimizing resources for the rollout but causing downtime: strategy: type: Recreate E.g., to roll out as a RollingUpdate but with non-default parameters: strategy: type: RollingUpdate rollingUpdate: maxSurge: 100%",
-                    "additionalProperties": false
+                    "additionalProperties": true
                 },
                 "verticalPodAutoscaler": {
                     "type": "object",

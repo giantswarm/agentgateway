@@ -187,14 +187,14 @@ controller:
   #   type: RollingUpdate
   #   rollingUpdate:
   #     maxSurge: 100%
-  strategy: {}
+  strategy: {}  # @schema type: object; additionalProperties: true
   # -- Set pod disruption budget for the controller. Note that this does not
   #    affect the data plane.
   # E.g.:
   #
   # podDisruptionBudget:
   #   minAvailable: 100%
-  podDisruptionBudget: {}
+  podDisruptionBudget: {}  # @schema type: object; additionalProperties: true
   # -- Set horizontal pod autoscaler for the controller. Note that this does not
   #    affect the data plane. The scaleTargetRef is automatically configured to
   #    target the controller deployment.
