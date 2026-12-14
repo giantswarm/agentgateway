@@ -210,7 +210,7 @@ controller:
   #         target:
   #           type: Utilization
   #           averageUtilization: 80
-  horizontalPodAutoscaler: {}  # @schema type: object; additionalProperties: true
+  horizontalPodAutoscaler: {}
   # -- Set vertical pod autoscaler for the controller. Note that this does not
   #    affect the data plane. The targetRef is automatically configured to
   #    target the controller deployment.
@@ -225,7 +225,7 @@ controller:
   #         minAllowed:
   #           cpu: 100m
   #           memory: 128Mi
-  verticalPodAutoscaler: {}  # @schema type: object; additionalProperties: true
+  verticalPodAutoscaler: {}
 
 # -- Configure the agentgateway data plane deployment.
 # @default -- see the keys below

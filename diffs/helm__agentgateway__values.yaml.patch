@@ -1,5 +1,5 @@
 diff --git a/vendor/agentgateway/values.yaml b/helm/agentgateway/values.yaml
-index afd4143..7d86ef4 100644
+index afd4143..21b8d4f 100644
 --- a/vendor/agentgateway/values.yaml
 +++ b/helm/agentgateway/values.yaml
 @@ -26,62 +26,87 @@ rbac:
@@ -123,21 +123,8 @@ index afd4143..7d86ef4 100644
    # -- Set horizontal pod autoscaler for the controller. Note that this does not
    #    affect the data plane. The scaleTargetRef is automatically configured to
    #    target the controller deployment.
-@@ -185,7 +210,7 @@ controller:
-   #         target:
-   #           type: Utilization
-   #           averageUtilization: 80
--  horizontalPodAutoscaler: {}
-+  horizontalPodAutoscaler: {}  # @schema type: object; additionalProperties: true
-   # -- Set vertical pod autoscaler for the controller. Note that this does not
-   #    affect the data plane. The targetRef is automatically configured to
-   #    target the controller deployment.
-@@ -200,23 +225,28 @@ controller:
-   #         minAllowed:
-   #           cpu: 100m
-   #           memory: 128Mi
--  verticalPodAutoscaler: {}
-+  verticalPodAutoscaler: {}  # @schema type: object; additionalProperties: true
+@@ -203,20 +228,25 @@ controller:
+   verticalPodAutoscaler: {}
 
  # -- Configure the agentgateway data plane deployment.
 +# @default -- see the keys below
