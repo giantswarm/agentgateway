@@ -80,7 +80,7 @@
                 "horizontalPodAutoscaler": {
                     "type": "object",
                     "description": "Set horizontal pod autoscaler for the controller. Note that this does not affect the data plane. The scaleTargetRef is automatically configured to target the controller deployment. E.g.:  horizontalPodAutoscaler: minReplicas: 1 maxReplicas: 5 metrics: - type: Resource resource: name: cpu target: type: Utilization averageUtilization: 80",
-                    "additionalProperties": false
+                    "additionalProperties": true
                 },
                 "image": {
                     "type": "object",
@@ -112,7 +112,7 @@
                 "podDisruptionBudget": {
                     "type": "object",
                     "description": "Set pod disruption budget for the controller. Note that this does not affect the data plane. E.g.:  podDisruptionBudget: minAvailable: 100%",
-                    "additionalProperties": false
+                    "additionalProperties": true
                 },
                 "priorityClassName": {
                     "type": "string",
@@ -243,12 +243,12 @@
                 "strategy": {
                     "type": "object",
                     "description": "Change the rollout strategy from the Kubernetes default of a RollingUpdate with 25% maxUnavailable, 25% maxSurge. E.g., to recreate pods, minimizing resources for the rollout but causing downtime: strategy: type: Recreate E.g., to roll out as a RollingUpdate but with non-default parameters: strategy: type: RollingUpdate rollingUpdate: maxSurge: 100%",
-                    "additionalProperties": false
+                    "additionalProperties": true
                 },
                 "verticalPodAutoscaler": {
                     "type": "object",
                     "description": "Set vertical pod autoscaler for the controller. Note that this does not affect the data plane. The targetRef is automatically configured to target the controller deployment. E.g.:  verticalPodAutoscaler: updatePolicy: updateMode: Auto resourcePolicy: containerPolicies: - containerName: \"*\" minAllowed: cpu: 100m memory: 128Mi",
-                    "additionalProperties": false
+                    "additionalProperties": true
                 },
                 "xds": {
                     "type": "object",

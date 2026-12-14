@@ -187,14 +187,14 @@ controller:
   #   type: RollingUpdate
   #   rollingUpdate:
   #     maxSurge: 100%
-  strategy: {}
+  strategy: {}  # @schema type: object; additionalProperties: true
   # -- Set pod disruption budget for the controller. Note that this does not
   #    affect the data plane.
   # E.g.:
   #
   # podDisruptionBudget:
   #   minAvailable: 100%
-  podDisruptionBudget: {}
+  podDisruptionBudget: {}  # @schema type: object; additionalProperties: true
   # -- Set horizontal pod autoscaler for the controller. Note that this does not
   #    affect the data plane. The scaleTargetRef is automatically configured to
   #    target the controller deployment.
@@ -210,7 +210,7 @@ controller:
   #         target:
   #           type: Utilization
   #           averageUtilization: 80
-  horizontalPodAutoscaler: {}
+  horizontalPodAutoscaler: {}  # @schema type: object; additionalProperties: true
   # -- Set vertical pod autoscaler for the controller. Note that this does not
   #    affect the data plane. The targetRef is automatically configured to
   #    target the controller deployment.
@@ -225,7 +225,7 @@ controller:
   #         minAllowed:
   #           cpu: 100m
   #           memory: 128Mi
-  verticalPodAutoscaler: {}
+  verticalPodAutoscaler: {}  # @schema type: object; additionalProperties: true
 
 # -- Configure the agentgateway data plane deployment.
 # @default -- see the keys below
