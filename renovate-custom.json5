@@ -70,13 +70,8 @@
     },
     {
       // The controller and proxy images are releases of the Giant Swarm line of
-      // agentgateway, published from its CircleCI pipeline under the line's own
-      // nested gsoci path with the line's own stable semver, decoupled from
-      // upstream's versions (which upstream pin a release carries is documented
-      // in the line's FORK.md). The first decoupled release is 2.0.0;
-      // allowedVersions keeps Renovate on that major, because a new major of
-      // the line is a change consumers follow by hand. `make verify-sync` holds
-      // both tags to one stable release.
+      // agentgateway. Group the two images and keep automatic updates on the
+      // current major. The line's FORK.md records the upstream pin.
       matchDatasources: ['docker'],
       matchPackageNames: [
         '/^gsoci[.]azurecr[.]io[/]giantswarm[/]agentgateway-upstream[/]agentgateway$/',
@@ -84,7 +79,7 @@
       ],
       versioning: 'semver',
       groupName: 'agentgateway line',
-      allowedVersions: '>=2.0.0 <3.0.0',
+      allowedVersions: '>=3.0.0 <4.0.0',
     },
   ],
 }

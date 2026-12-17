@@ -50,7 +50,7 @@ directories:
     - .schema.yaml
     - values.schema.json
     - zz_generated.app-platform.values.yaml
-    - tests/**/*
+    - tests/*_test.yaml
 
 # Stage 2b: the CRD chart, published from this repo as the optional
 # Helm-managed CRD lifecycle path (templated CRDs, `keep` injected by
