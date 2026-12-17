@@ -1,8 +1,15 @@
 diff --git a/vendor/agentgateway/values.yaml b/helm/agentgateway/values.yaml
-index afd4143..21b8d4f 100644
+index f87641f2..e1544a99 100644
 --- a/vendor/agentgateway/values.yaml
 +++ b/helm/agentgateway/values.yaml
-@@ -26,62 +26,87 @@ rbac:
+@@ -21,68 +21,94 @@ serviceAccount:
+
+ # -- Configure the RBAC permissions created for the controller.
+ rbac:
++  # -- Create the RBAC resources for the controller.
+   create: true
+   # -- Restrict namespaced write permissions to these namespaces. The namespaces must already exist. An empty list preserves the default cluster-wide write access. Cluster-wide read permissions and writes to cluster-scoped resources are unaffected.
+   # Restricting this list means only Gateways in these namespaces can be used.
    gatewayNamespaces: []
 
  # -- Add annotations to the agentgateway deployment.
@@ -106,7 +113,16 @@ index afd4143..21b8d4f 100644
    # -- Configure the controller service.
    service:
      # -- Create the controller Service.
-@@ -162,14 +187,14 @@ controller:
+@@ -147,7 +173,7 @@ controller:
+   # -- Add extra sidecar containers to the controller pod.
+   extraContainers: []
+   # -- Add extra init containers to the controller pod.
+-  extraInitContainers: []
++  extraInitContainers: []  # @schema item: object; itemAdditionalProperties: true
+   # -- Add extra volume mounts to the controller container.
+   extraVolumeMounts: []
+   # -- Add extra volumes to the controller pod.
+@@ -165,14 +191,14 @@ controller:
    #   type: RollingUpdate
    #   rollingUpdate:
    #     maxSurge: 100%
@@ -123,7 +139,7 @@ index afd4143..21b8d4f 100644
    # -- Set horizontal pod autoscaler for the controller. Note that this does not
    #    affect the data plane. The scaleTargetRef is automatically configured to
    #    target the controller deployment.
-@@ -203,20 +228,25 @@ controller:
+@@ -206,20 +232,25 @@ controller:
    verticalPodAutoscaler: {}
 
  # -- Configure the agentgateway data plane deployment.
@@ -155,18 +171,34 @@ index afd4143..21b8d4f 100644
    # -- Set the default image tag.
    tag: ""
    # -- Set the default image pull policy.
-@@ -297,7 +327,9 @@ monitoring:
+@@ -300,17 +331,17 @@ monitoring:
      # -- Scrape interval for the controller ServiceMonitor and the proxy PodMonitor.
      interval: 15s
      # -- Additional labels to add to the controller ServiceMonitor and the proxy PodMonitor (e.g. release: prometheus).
 -    extraLabels: {}
+-      # -- Scrape native (exponential, high-resolution) histograms. Requires Prometheus >= v3.8.0.
 +    #    The Giant Swarm observability platform routes a series to a Mimir tenant
 +    #    by `observability.giantswarm.io/tenant`, which belongs here.
 +    extraLabels: {}  # @schema type: object; additionalProperties: true
++    # -- Scrape native histograms. Requires Prometheus 3.8 or later.
+     scrapeNativeHistograms: false
+-      # -- Scrape classic (legacy bucket) histograms.
++    # -- Scrape classic histograms.
+     scrapeClassicHistograms: true
+-    # -- Relabeling rules applied to the scrape target before metrics are ingested.
+-    #    See the [Prometheus relabel_config docs](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#relabel_config).
+-    relabelings: []
+-    # -- Relabeling rules applied to scraped metrics before ingestion.
+-    #    See the [Prometheus metric_relabel_configs docs](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#metric_relabel_configs).
+-    metricRelabelings: []
++    # -- Relabeling rules applied to scrape targets.
++    relabelings: []  # @schema item: object; itemAdditionalProperties: true
++    # -- Relabeling rules applied to scraped metrics.
++    metricRelabelings: []  # @schema item: object; itemAdditionalProperties: true
 
    proxy:
      podMonitor:
-@@ -305,24 +337,27 @@ monitoring:
+@@ -318,34 +349,35 @@ monitoring:
        #    metrics port (15020) directly, without requiring a metrics port on the
        #    provisioned Service.
        enabled: true
@@ -178,6 +210,22 @@ index afd4143..21b8d4f 100644
 +      #    reaches the series only through this list.
 +      podTargetLabels:  # @schema item: string
          - gateway.networking.k8s.io/gateway-name
+-      # -- Scrape native (exponential, high-resolution) histograms. Requires Prometheus >= v3.8.0.
++      # -- Scrape native histograms. Requires Prometheus 3.8 or later.
+       scrapeNativeHistograms: false
+-      # -- Scrape classic (legacy bucket) histograms.
++      # -- Scrape classic histograms.
+       scrapeClassicHistograms: true
+-      # -- Relabeling rules applied to the scrape target before metrics are ingested.
+-      #    See the [Prometheus relabel_config docs](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#relabel_config).
+-      relabelings: []
+-      # -- Relabeling rules applied to scraped metrics before ingestion.
+-      #    See the [Prometheus metric_relabel_configs docs](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#metric_relabel_configs).
+-      metricRelabelings: []
++      # -- Relabeling rules applied to scrape targets.
++      relabelings: []  # @schema item: object; itemAdditionalProperties: true
++      # -- Relabeling rules applied to scraped metrics.
++      metricRelabelings: []  # @schema item: object; itemAdditionalProperties: true
      # -- GatewayClass names whose proxy pods are selected by the proxy PodMonitor.
      gatewayClassNames:
        - agentgateway
