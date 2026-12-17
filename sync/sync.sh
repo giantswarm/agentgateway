@@ -57,6 +57,7 @@ for chart in agentgateway agentgateway-crds ; do
 		[[ "$f" == "helm/${chart}/.kube-linter.yaml" ]] && continue
 		[[ "$f" == "helm/${chart}/zz_generated.app-platform.values.yaml" ]] && continue
 		[[ "$f" =~ ^helm/${chart}/crds/.* ]] && continue
+		[[ "$f" =~ ^helm/${chart}/tests/.* ]] && continue
 
 		base_file="vendor/${chart}/${f#"helm/${chart}/"}"
 		[[ ! -e $base_file ]] && base_file="/dev/null"

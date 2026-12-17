@@ -1,0 +1,32 @@
+suite: Controller RBAC
+templates:
+  - templates/role.yaml
+  - templates/serviceaccount.yaml
+tests:
+  - it: grants read access to ClusterTrustBundles by default
+    template: templates/role.yaml
+    release:
+      namespace: test
+    documentSelector:
+      path: metadata.name
+      value: agentgateway-test
+    asserts:
+      - contains:
+          path: rules
+          content:
+            apiGroups: [certificates.k8s.io]
+            resources: [clustertrustbundles]
+            verbs: [get, list, watch]
+  - it: omits the ClusterRole and its binding when RBAC creation is disabled
+    set:
+      rbac.create: false
+    asserts:
+      - hasDocuments:
+          count: 0
+        template: templates/role.yaml
+      - hasDocuments:
+          count: 1
+        template: templates/serviceaccount.yaml
+      - isKind:
+          of: ServiceAccount
+        template: templates/serviceaccount.yaml
