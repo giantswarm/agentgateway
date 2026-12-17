@@ -1,5 +1,5 @@
 diff --git a/vendor/agentgateway/values.yaml b/helm/agentgateway/values.yaml
-index f87641f2..e1544a99 100644
+index f87641f2..57533fdd 100644
 --- a/vendor/agentgateway/values.yaml
 +++ b/helm/agentgateway/values.yaml
 @@ -21,68 +21,94 @@ serviceAccount:
@@ -109,7 +109,7 @@ index f87641f2..e1544a99 100644
 +    # upstream's own build.
 +    # @default -- the newest release of the line, kept current by Renovate
 +    # renovate: datasource=docker depName=giantswarm/agentgateway-upstream/controller registryUrl=https://gsoci.azurecr.io
-+    tag: 2.6.10
++    tag: 3.0.0-rc.1
    # -- Configure the controller service.
    service:
      # -- Create the controller Service.
@@ -161,7 +161,7 @@ index f87641f2..e1544a99 100644
 +    # of agentgateway as the controller.
 +    # @default -- the newest release of the line, kept current by Renovate
 +    # renovate: datasource=docker depName=giantswarm/agentgateway-upstream/agentgateway registryUrl=https://gsoci.azurecr.io
-+    tag: 2.6.10
++    tag: 3.0.0-rc.1
 
  # -- Configure the default container image for the components that Helm deploys. You can override these settings for each particular component in that component's section, such as 'controller.image' for the agentgateway control plane. If you use your own private registry, make sure to include the imagePullSecrets.
  image:
