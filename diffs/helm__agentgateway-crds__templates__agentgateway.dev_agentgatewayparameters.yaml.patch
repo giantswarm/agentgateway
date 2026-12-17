@@ -1,5 +1,5 @@
 diff --git a/vendor/agentgateway-crds/templates/agentgateway.dev_agentgatewayparameters.yaml b/helm/agentgateway-crds/templates/agentgateway.dev_agentgatewayparameters.yaml
-index 5f78519..c55cd0c 100644
+index 5f785198..c55cd0ca 100644
 --- a/vendor/agentgateway-crds/templates/agentgateway.dev_agentgatewayparameters.yaml
 +++ b/helm/agentgateway-crds/templates/agentgateway.dev_agentgatewayparameters.yaml
 @@ -4,1037 +4,704 @@ kind: CustomResourceDefinition

@@ -1,5 +1,5 @@
 diff --git a/vendor/agentgateway-crds/values.yaml b/helm/agentgateway-crds/values.yaml
-index e69de29..0967ef4 100644
+index e69de29b..0967ef42 100644
 --- a/vendor/agentgateway-crds/values.yaml
 +++ b/helm/agentgateway-crds/values.yaml
 @@ -0,0 +1 @@
