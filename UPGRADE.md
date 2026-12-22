@@ -11,6 +11,10 @@ describe under "Breaking changes".
 
 ### What you have to check
 
+- A gateway that serves Substrate's egress or credential provider needs
+  Substrate 2.0: the 3.x line speaks only Substrate's v1 gRPC names
+  (`substrate.ateapi.v1`, `substrate.credprovider.v1`). Move Substrate and
+  this chart together.
 - Prompt guards inspect tool outputs: the default `scope` now includes
   `ToolOutput`, and every guard except webhooks honours `scope`. Set `scope`
   on a guard that must not see tool results.
