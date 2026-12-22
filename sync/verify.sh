@@ -54,16 +54,16 @@ for pair in "${chart}:${chart_version}" "${crds_chart}:${crds_version}" ; do
 	fi
 done
 
-# Both images use the same release of the Giant Swarm line. The controller's
-# appVersion fallback selects an upstream build.
-readonly allowed_candidate=3.0.0-rc.1
+# Both images use the same release of the Giant Swarm line, a stable X.Y.Z or
+# a release candidate X.Y.Z-rc.N. The controller's appVersion fallback selects
+# an upstream build, so neither tag may be left empty.
 proxy_tag=$(yq -r '.proxy.image.tag' "${chart}/values.yaml")
 controller_tag=$(yq -r '.controller.image.tag' "${chart}/values.yaml")
 for pair in "proxy.image.tag:${proxy_tag}" "controller.image.tag:${controller_tag}" ; do
 	key=${pair%%:*}
 	tag=${pair#*:}
-	if ! [[ "${tag}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ || "${tag}" == "${allowed_candidate}" ]] ; then
-		note "${chart}/values.yaml pins ${key} '${tag}'; expected X.Y.Z or ${allowed_candidate}"
+	if ! [[ "${tag}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ ]] ; then
+		note "${chart}/values.yaml pins ${key} '${tag}'; expected a release of the agentgateway line (X.Y.Z or X.Y.Z-rc.N)"
 	fi
 done
 if [ "${proxy_tag}" != "${controller_tag}" ] ; then

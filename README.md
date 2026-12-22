@@ -107,8 +107,8 @@ The line's `FORK.md` records the upstream pin for each release. The flattened
 [retagger](https://github.com/giantswarm/retagger)'s copies of upstream's own
 releases and are not what this chart runs. `appVersion` stays upstream's
 release (what the chart is), the image tags say which build of the line runs
-it. `make verify-sync` requires both images to use the same stable tag or the
-`3.0.0-rc.1` tag paired with the v1.7.0 chart. Renovate follows stable 3.x
+it. `make verify-sync` requires both images to use the same release of the line,
+stable or a release candidate. Renovate follows stable 3.x
 releases (`renovate-custom.json5`). Major upgrades are manual.
 A patch the platform needs in agentgateway is carried on the line and
 reaches this chart as the line's next release, with no change here beyond the
