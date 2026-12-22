@@ -108,7 +108,7 @@ controller:
     # upstream's own build.
     # @default -- the newest release of the line, kept current by Renovate
     # renovate: datasource=docker depName=giantswarm/agentgateway-upstream/controller registryUrl=https://gsoci.azurecr.io
-    tag: 3.0.0-rc.1
+    tag: 2.7.0-rc.1
   # -- Configure the controller service.
   service:
     # -- Create the controller Service.
@@ -245,7 +245,7 @@ proxy:
     # of agentgateway as the controller.
     # @default -- the newest release of the line, kept current by Renovate
     # renovate: datasource=docker depName=giantswarm/agentgateway-upstream/agentgateway registryUrl=https://gsoci.azurecr.io
-    tag: 3.0.0-rc.1
+    tag: 2.7.0-rc.1
 
 # -- Configure the default container image for the components that Helm deploys. You can override these settings for each particular component in that component's section, such as 'controller.image' for the agentgateway control plane. If you use your own private registry, make sure to include the imagePullSecrets.
 image:

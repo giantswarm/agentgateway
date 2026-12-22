@@ -108,8 +108,8 @@ The line's `FORK.md` records the upstream pin for each release. The flattened
 releases and are not what this chart runs. `appVersion` stays upstream's
 release (what the chart is), the image tags say which build of the line runs
 it. `make verify-sync` requires both images to use the same release of the line,
-stable or a release candidate. Renovate follows stable 3.x
-releases (`renovate-custom.json5`). Major upgrades are manual.
+stable or a release candidate. Renovate follows the line's stable 2.x
+releases from 2.7 on (`renovate-custom.json5`). Major upgrades are manual.
 A patch the platform needs in agentgateway is carried on the line and
 reaches this chart as the line's next release, with no change here beyond the
 tags.

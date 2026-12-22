@@ -79,7 +79,7 @@
       ],
       versioning: 'semver',
       groupName: 'agentgateway line',
-      allowedVersions: '>=3.0.0 <4.0.0',
+      allowedVersions: '>=2.7.0 <3.0.0',
     },
   ],
 }

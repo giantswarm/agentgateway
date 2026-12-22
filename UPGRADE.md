@@ -2,7 +2,7 @@
 
 ## 2.8 to 2.9.0
 
-`2.9.0` vendors upstream agentgateway v1.7.0 and runs the `3.x` line of the
+`2.9.0` vendors upstream agentgateway v1.7.0 and runs the `2.7` line of the
 Giant Swarm build (`controller.image.tag` and `proxy.image.tag`). The values
 keep their shape: a `2.8` values file installs unchanged. The behaviour of the
 gateway changes, as upstream's
@@ -12,7 +12,7 @@ describe under "Breaking changes".
 ### What you have to check
 
 - A gateway that serves Substrate's egress or credential provider needs
-  Substrate 2.0: the 3.x line speaks only Substrate's v1 gRPC names
+  Substrate 2.0: the 2.7 line speaks only Substrate's v1 gRPC names
   (`substrate.ateapi.v1`, `substrate.credprovider.v1`). Move Substrate and
   this chart together.
 - Prompt guards inspect tool outputs: the default `scope` now includes
