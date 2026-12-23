@@ -21,7 +21,8 @@ Giant Swarm packaging of the upstream agentgateway controller (kgateway-based co
 | serviceAccount.create | bool | `true` | Specify whether a service account should be created. |
 | serviceAccount.annotations | object | `{}` | Add annotations to the service account. |
 | serviceAccount.name | string | `""` | Set the name of the service account to use. If not set and create is true, a name is generated using the fullname template. |
-| rbac | object | `{"gatewayNamespaces":[]}` | Configure the RBAC permissions created for the controller. |
+| rbac | object | `{"create":true,"gatewayNamespaces":[]}` | Configure the RBAC permissions created for the controller. |
+| rbac.create | bool | `true` | Create the RBAC resources for the controller. |
 | rbac.gatewayNamespaces | list | `[]` | Restrict namespaced write permissions to these namespaces. The namespaces must already exist. An empty list preserves the default cluster-wide write access. Cluster-wide read permissions and writes to cluster-scoped resources are unaffected. Restricting this list means only Gateways in these namespaces can be used. |
 | deploymentAnnotations | object | `{}` | Add annotations to the agentgateway deployment. |
 | podAnnotations | object | `{"application.giantswarm.io/team":"bumblebee","prometheus.io/scrape":"true"}` | Add annotations to the agentgateway pods. |
@@ -69,6 +70,7 @@ Giant Swarm packaging of the upstream agentgateway controller (kgateway-based co
 | controller.service.trafficDistribution | string | `""` | Traffic distribution. |
 | controller.extraEnv | object | `{}` | Add extra environment variables to the controller container. Supports either a direct scalar value: extraEnv:   LOG_FORMAT: json Or Kubernetes valueFrom sources: extraEnv:   API_TOKEN:     valueFrom:       secretKeyRef:         name: agentgateway-secrets         key: apiToken |
 | controller.extraContainers | list | `[]` | Add extra sidecar containers to the controller pod. |
+| controller.extraInitContainers | list | `[]` | Add extra init containers to the controller pod. |
 | controller.extraVolumeMounts | list | `[]` | Add extra volume mounts to the controller container. |
 | controller.extraVolumes | list | `[]` | Add extra volumes to the controller pod. |
 | controller.xds | object | `{"mode":"tls"}` | Configure xDS transport mode for the gRPC servers. |
@@ -103,13 +105,21 @@ Giant Swarm packaging of the upstream agentgateway controller (kgateway-based co
 | istio.clusterId | string | `""` | Istio cluster ID (the istiod multiCluster clusterName) for mesh-integrated gateways. |
 | istio.network | string | `""` | Istio network for mesh-integrated gateways. |
 | istio.caAddress | string | `""` | Istio CA address override;    Defaults to "https://istiod.istio-system.svc:15012" |
-| monitoring | object | `{"enabled":false,"grafanaDashboard":{"annotations":{},"enabled":true,"labels":{"grafana_dashboard":"1"}},"proxy":{"gatewayClassNames":["agentgateway"],"namespaceSelector":{},"podMonitor":{"enabled":true,"podTargetLabels":["gateway.networking.k8s.io/gateway-name"]}},"serviceMonitor":{"enabled":true,"extraLabels":{},"interval":"15s"}}` | Configure Prometheus and Grafana monitoring resources. |
+| monitoring | object | `{"enabled":false,"grafanaDashboard":{"annotations":{},"enabled":true,"labels":{"grafana_dashboard":"1"}},"proxy":{"gatewayClassNames":["agentgateway"],"namespaceSelector":{},"podMonitor":{"enabled":true,"metricRelabelings":[],"podTargetLabels":["gateway.networking.k8s.io/gateway-name"],"relabelings":[],"scrapeClassicHistograms":true,"scrapeNativeHistograms":false}},"serviceMonitor":{"enabled":true,"extraLabels":{},"interval":"15s","metricRelabelings":[],"relabelings":[],"scrapeClassicHistograms":true,"scrapeNativeHistograms":false}}` | Configure Prometheus and Grafana monitoring resources. |
 | monitoring.enabled | bool | `false` | Create monitoring resources (ServiceMonitors and Grafana dashboard ConfigMap). Requires the Prometheus Operator CRDs to be installed in the cluster. |
 | monitoring.serviceMonitor.enabled | bool | `true` | Create the controller ServiceMonitor. |
 | monitoring.serviceMonitor.interval | string | `"15s"` | Scrape interval for the controller ServiceMonitor and the proxy PodMonitor. |
 | monitoring.serviceMonitor.extraLabels | object | `{}` | Additional labels to add to the controller ServiceMonitor and the proxy PodMonitor (e.g. release: prometheus).    The Giant Swarm observability platform routes a series to a Mimir tenant    by `observability.giantswarm.io/tenant`, which belongs here. |
+| monitoring.serviceMonitor.scrapeNativeHistograms | bool | `false` | Scrape native histograms. Requires Prometheus 3.8 or later. |
+| monitoring.serviceMonitor.scrapeClassicHistograms | bool | `true` | Scrape classic histograms. |
+| monitoring.serviceMonitor.relabelings | list | `[]` | Relabeling rules applied to scrape targets. |
+| monitoring.serviceMonitor.metricRelabelings | list | `[]` | Relabeling rules applied to scraped metrics. |
 | monitoring.proxy.podMonitor.enabled | bool | `true` | Create a PodMonitor that scrapes provisioned proxy pods on the pod's    metrics port (15020) directly, without requiring a metrics port on the    provisioned Service. |
 | monitoring.proxy.podMonitor.podTargetLabels | list | `["gateway.networking.k8s.io/gateway-name"]` | Pod labels copied onto the scraped proxy series. The bundled Grafana    dashboard discovers and filters gateways by the gateway name, which    reaches the series only through this list. |
+| monitoring.proxy.podMonitor.scrapeNativeHistograms | bool | `false` | Scrape native histograms. Requires Prometheus 3.8 or later. |
+| monitoring.proxy.podMonitor.scrapeClassicHistograms | bool | `true` | Scrape classic histograms. |
+| monitoring.proxy.podMonitor.relabelings | list | `[]` | Relabeling rules applied to scrape targets. |
+| monitoring.proxy.podMonitor.metricRelabelings | list | `[]` | Relabeling rules applied to scraped metrics. |
 | monitoring.proxy.gatewayClassNames | list | `["agentgateway"]` | GatewayClass names whose proxy pods are selected by the proxy PodMonitor. |
 | monitoring.proxy.namespaceSelector | object | `{}` | Namespace selector used by the proxy PodMonitor. Defaults to the release namespace only. |
 | monitoring.grafanaDashboard.enabled | bool | `true` | Create the Grafana dashboard ConfigMap. |

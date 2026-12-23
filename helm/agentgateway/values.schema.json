@@ -69,6 +69,14 @@
                     "description": "Add extra environment variables to the controller container. Supports either a direct scalar value: extraEnv: LOG_FORMAT: json Or Kubernetes valueFrom sources: extraEnv: API_TOKEN: valueFrom: secretKeyRef: name: agentgateway-secrets key: apiToken",
                     "additionalProperties": false
                 },
+                "extraInitContainers": {
+                    "type": "array",
+                    "description": "Add extra init containers to the controller pod.",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": true
+                    }
+                },
                 "extraVolumeMounts": {
                     "type": "array",
                     "description": "Add extra volume mounts to the controller container."
@@ -448,12 +456,36 @@
                                     "type": "boolean",
                                     "description": "Create a PodMonitor that scrapes provisioned proxy pods on the pod's metrics port (15020) directly, without requiring a metrics port on the provisioned Service."
                                 },
+                                "metricRelabelings": {
+                                    "type": "array",
+                                    "description": "Relabeling rules applied to scraped metrics.",
+                                    "items": {
+                                        "type": "object",
+                                        "additionalProperties": true
+                                    }
+                                },
                                 "podTargetLabels": {
                                     "type": "array",
                                     "description": "Pod labels copied onto the scraped proxy series. The bundled Grafana dashboard discovers and filters gateways by the gateway name, which reaches the series only through this list.",
                                     "items": {
                                         "type": "string"
                                     }
+                                },
+                                "relabelings": {
+                                    "type": "array",
+                                    "description": "Relabeling rules applied to scrape targets.",
+                                    "items": {
+                                        "type": "object",
+                                        "additionalProperties": true
+                                    }
+                                },
+                                "scrapeClassicHistograms": {
+                                    "type": "boolean",
+                                    "description": "Scrape classic histograms."
+                                },
+                                "scrapeNativeHistograms": {
+                                    "type": "boolean",
+                                    "description": "Scrape native histograms. Requires Prometheus 3.8 or later."
                                 }
                             }
                         }
@@ -475,6 +507,30 @@
                         "interval": {
                             "type": "string",
                             "description": "Scrape interval for the controller ServiceMonitor and the proxy PodMonitor."
+                        },
+                        "metricRelabelings": {
+                            "type": "array",
+                            "description": "Relabeling rules applied to scraped metrics.",
+                            "items": {
+                                "type": "object",
+                                "additionalProperties": true
+                            }
+                        },
+                        "relabelings": {
+                            "type": "array",
+                            "description": "Relabeling rules applied to scrape targets.",
+                            "items": {
+                                "type": "object",
+                                "additionalProperties": true
+                            }
+                        },
+                        "scrapeClassicHistograms": {
+                            "type": "boolean",
+                            "description": "Scrape classic histograms."
+                        },
+                        "scrapeNativeHistograms": {
+                            "type": "boolean",
+                            "description": "Scrape native histograms. Requires Prometheus 3.8 or later."
                         }
                     }
                 }
@@ -559,6 +615,10 @@
             "description": "Configure the RBAC permissions created for the controller.",
             "additionalProperties": false,
             "properties": {
+                "create": {
+                    "type": "boolean",
+                    "description": "Create the RBAC resources for the controller."
+                },
                 "gatewayNamespaces": {
                     "type": "array",
                     "description": "Restrict namespaced write permissions to these namespaces. The namespaces must already exist. An empty list preserves the default cluster-wide write access. Cluster-wide read permissions and writes to cluster-scoped resources are unaffected. Restricting this list means only Gateways in these namespaces can be used."

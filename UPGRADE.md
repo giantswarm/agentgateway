@@ -1,5 +1,44 @@
 # Upgrading
 
+## 2.8 to 2.9.0
+
+`2.9.0` vendors upstream agentgateway v1.7.0 and runs the `2.7` line of the
+Giant Swarm build (`controller.image.tag` and `proxy.image.tag`). The values
+keep their shape: a `2.8` values file installs unchanged. The behaviour of the
+gateway changes, as upstream's
+[v1.7.0 release notes](https://github.com/agentgateway/agentgateway/releases/tag/v1.7.0)
+describe under "Breaking changes".
+
+### What you have to check
+
+- A gateway that serves Substrate's egress or credential provider needs
+  Substrate 2.0: the 2.7 line speaks only Substrate's v1 gRPC names
+  (`substrate.ateapi.v1`, `substrate.credprovider.v1`). Move Substrate and
+  this chart together.
+- Prompt guards inspect tool outputs: the default `scope` now includes
+  `ToolOutput`, and every guard except webhooks honours `scope`. Set `scope`
+  on a guard that must not see tool results.
+- Dynamic backends no longer reach loopback or link-local addresses.
+- `llm.serviceTier` is one of `standard`, `flex`, `priority` or `reserved`.
+  CEL expressions and dashboards that compare it with a provider's own value,
+  such as `default`, need the new values.
+- `AGENTGATEWAY_MESSAGES_PREFER_COMPLETIONS` is gone. An OpenAI-compatible
+  server without `/v1/responses` needs a custom provider that advertises only
+  Chat Completions.
+- The CRDs gain fields and no field is removed. Apply them before the
+  controller, as for every release (`crds/` or the `agentgateway-crds` chart).
+
+### New in 2.9.0
+
+- `rbac.create`: `false` leaves out the controller's ClusterRole and its
+  binding.
+- The controller reads ClusterTrustBundles for TLS validation; its role grants
+  `get`, `list` and `watch` on them.
+- `controller.extraInitContainers`.
+- `monitoring.serviceMonitor` and `monitoring.proxy.podMonitor` take
+  `scrapeNativeHistograms`, `scrapeClassicHistograms`, `relabelings` and
+  `metricRelabelings`.
+
 ## 1.x to 2.0.0
 
 `2.0.0` flattens the chart. The upstream controller chart used to be a subchart

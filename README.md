@@ -101,17 +101,15 @@ agentgateway**, [giantswarm/agentgateway-upstream](https://github.com/giantswarm
 (its `FORK.md`, "Publishing"): the line rebuilds, scans and signs its pin of
 upstream and publishes it from CircleCI under its own nested names,
 `gsoci.azurecr.io/giantswarm/agentgateway-upstream/controller` and
-`…/agentgateway-upstream/agentgateway`, with versions of its own — a stable
-`X.Y.Z`, decoupled from upstream's, as the RFC on semantic versioning of
-upstream software lays down; which upstream pin a release carries is
-documented in the line's `FORK.md`, not encoded in the tag. The flattened
+`…/agentgateway-upstream/agentgateway`, with its own semantic versions.
+The line's `FORK.md` records the upstream pin for each release. The flattened
 `giantswarm/agentgateway` and `giantswarm/agentgateway-controller` hold the
 [retagger](https://github.com/giantswarm/retagger)'s copies of upstream's own
 releases and are not what this chart runs. `appVersion` stays upstream's
 release (what the chart is), the image tags say which build of the line runs
-it. `make verify-sync` holds both tags to one stable release of the line;
-Renovate follows the line's releases within its current major
-(`renovate-custom.json5`), a new major of the line being a change to follow by
-hand. A patch the platform needs in agentgateway is carried on the line and
+it. `make verify-sync` requires both images to use the same release of the line,
+stable or a release candidate. Renovate follows the line's stable 2.x
+releases from 2.7 on (`renovate-custom.json5`). Major upgrades are manual.
+A patch the platform needs in agentgateway is carried on the line and
 reaches this chart as the line's next release, with no change here beyond the
 tags.

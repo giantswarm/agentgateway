@@ -21,6 +21,8 @@ serviceAccount:
 
 # -- Configure the RBAC permissions created for the controller.
 rbac:
+  # -- Create the RBAC resources for the controller.
+  create: true
   # -- Restrict namespaced write permissions to these namespaces. The namespaces must already exist. An empty list preserves the default cluster-wide write access. Cluster-wide read permissions and writes to cluster-scoped resources are unaffected.
   # Restricting this list means only Gateways in these namespaces can be used.
   gatewayNamespaces: []
@@ -106,7 +108,7 @@ controller:
     # upstream's own build.
     # @default -- the newest release of the line, kept current by Renovate
     # renovate: datasource=docker depName=giantswarm/agentgateway-upstream/controller registryUrl=https://gsoci.azurecr.io
-    tag: 2.6.10
+    tag: 2.7.0-rc.1
   # -- Configure the controller service.
   service:
     # -- Create the controller Service.
@@ -170,6 +172,8 @@ controller:
   extraEnv: {}
   # -- Add extra sidecar containers to the controller pod.
   extraContainers: []
+  # -- Add extra init containers to the controller pod.
+  extraInitContainers: []  # @schema item: object; itemAdditionalProperties: true
   # -- Add extra volume mounts to the controller container.
   extraVolumeMounts: []
   # -- Add extra volumes to the controller pod.
@@ -241,7 +245,7 @@ proxy:
     # of agentgateway as the controller.
     # @default -- the newest release of the line, kept current by Renovate
     # renovate: datasource=docker depName=giantswarm/agentgateway-upstream/agentgateway registryUrl=https://gsoci.azurecr.io
-    tag: 2.6.10
+    tag: 2.7.0-rc.1
 
 # -- Configure the default container image for the components that Helm deploys. You can override these settings for each particular component in that component's section, such as 'controller.image' for the agentgateway control plane. If you use your own private registry, make sure to include the imagePullSecrets.
 image:
@@ -330,6 +334,14 @@ monitoring:
     #    The Giant Swarm observability platform routes a series to a Mimir tenant
     #    by `observability.giantswarm.io/tenant`, which belongs here.
     extraLabels: {}  # @schema type: object; additionalProperties: true
+    # -- Scrape native histograms. Requires Prometheus 3.8 or later.
+    scrapeNativeHistograms: false
+    # -- Scrape classic histograms.
+    scrapeClassicHistograms: true
+    # -- Relabeling rules applied to scrape targets.
+    relabelings: []  # @schema item: object; itemAdditionalProperties: true
+    # -- Relabeling rules applied to scraped metrics.
+    metricRelabelings: []  # @schema item: object; itemAdditionalProperties: true
 
   proxy:
     podMonitor:
@@ -342,6 +354,14 @@ monitoring:
       #    reaches the series only through this list.
       podTargetLabels:  # @schema item: string
         - gateway.networking.k8s.io/gateway-name
+      # -- Scrape native histograms. Requires Prometheus 3.8 or later.
+      scrapeNativeHistograms: false
+      # -- Scrape classic histograms.
+      scrapeClassicHistograms: true
+      # -- Relabeling rules applied to scrape targets.
+      relabelings: []  # @schema item: object; itemAdditionalProperties: true
+      # -- Relabeling rules applied to scraped metrics.
+      metricRelabelings: []  # @schema item: object; itemAdditionalProperties: true
     # -- GatewayClass names whose proxy pods are selected by the proxy PodMonitor.
     gatewayClassNames:
       - agentgateway
